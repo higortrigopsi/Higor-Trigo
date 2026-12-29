@@ -76,6 +76,15 @@ export function MapPinIcon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </BaseIcon>
+  );
+}
+
 export function VideoIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>

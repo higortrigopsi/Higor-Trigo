@@ -119,7 +119,7 @@ export function SiteHeader() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="button button--primary mobile-menu__cta"
+              className="button button--bronze mobile-menu__cta"
               onClick={closeMenu}
               tabIndex={isOpen ? 0 : -1}
             >

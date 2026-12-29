@@ -1,7 +1,8 @@
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import {
   InstagramIcon,
-  MapPinIcon,
+  MailIcon,
+  VideoIcon,
   WhatsAppIcon,
 } from "./Icons";
 
@@ -25,8 +26,8 @@ export function SiteFooter() {
               </span>
             </a>
             <p className="site-footer__brand-copy">
-              Psicoterapia individual com ética, cuidado e respeito à singularidade
-              de cada pessoa.
+              Psicoterapia on-line para adolescentes e adultos com base na Terapia
+              Cognitivo-Comportamental (TCC) e na Prática Baseada em Evidências.
             </p>
           </div>
 
@@ -72,9 +73,15 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
+                <a href={`mailto:${siteConfig.email}`}>
+                  <MailIcon className="icon icon--sm" />
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>
                 <span>
-                  <MapPinIcon className="icon icon--sm" />
-                  {siteConfig.locationLabel}
+                  <VideoIcon className="icon icon--sm" />
+                  Atendimento on-line · Todo o Brasil
                 </span>
               </li>
             </ul>

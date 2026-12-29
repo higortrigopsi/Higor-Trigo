@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { siteConfig } from "@/data/site";
-import { LeafSprig, ShieldIcon } from "./Icons";
+import { ShieldIcon } from "./Icons";
+import { revealDelay } from "./reveal";
 
 export function About() {
   const { about } = siteConfig;
   const credentials = [
     { label: "Registro profissional", value: siteConfig.crp },
-    { label: "Abordagem", value: siteConfig.therapyApproach },
+    { label: "Abordagem", value: "TCC" },
     { label: "Modalidade", value: siteConfig.attendanceMode },
     { label: "Público atendido", value: siteConfig.audience },
   ];
@@ -14,34 +15,15 @@ export function About() {
   return (
     <section id="sobre" className="section about section-anchor">
       <div className="container about__grid">
-        <div className="about__visual">
+        <div className="about__visual" data-reveal>
           <div className="portrait-frame">
-            {siteConfig.portraitImage ? (
-              <Image
-                src={siteConfig.portraitImage}
-                alt={`Retrato de ${siteConfig.name}, ${siteConfig.role}`}
-                fill
-                sizes="(max-width: 900px) 86vw, 420px"
-                className="portrait-frame__image"
-              />
-            ) : (
-              <div className="portrait-placeholder">
-                {siteConfig.showPhotoPlaceholder && (
-                  <span className="portrait-placeholder__tag">Espaço para sua foto</span>
-                )}
-                <div className="portrait-placeholder__arch" aria-hidden="true">
-                  <LeafSprig className="portrait-placeholder__sprig" />
-                  <span className="portrait-placeholder__monogram">
-                    {siteConfig.monogram}
-                  </span>
-                </div>
-                {siteConfig.showPhotoPlaceholder && (
-                  <p className="portrait-placeholder__caption">
-                    Retrato profissional em ambiente iluminado
-                  </p>
-                )}
-              </div>
-            )}
+            <Image
+              src={siteConfig.portraitImage}
+              alt={`Retrato de ${siteConfig.name}, ${siteConfig.role}`}
+              fill
+              sizes="(max-width: 900px) 86vw, 420px"
+              className="portrait-frame__image"
+            />
           </div>
           <div className="about__visual-note">
             <ShieldIcon className="icon" />
@@ -51,7 +33,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="about__content">
+        <div className="about__content" data-reveal style={revealDelay(1)}>
           <p className="eyebrow">{about.eyebrow}</p>
           <h2 className="section-title">{about.title}</h2>
 

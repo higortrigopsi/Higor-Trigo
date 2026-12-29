@@ -4,6 +4,7 @@ import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { FocusAreas } from "@/components/FocusAreas";
 import { Hero } from "@/components/Hero";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppIcon } from "@/components/Icons";
@@ -16,12 +17,21 @@ export default function HomePage() {
         "@type": "Psychologist",
         name: siteConfig.name,
         description: siteConfig.hero.description,
-        telephone: siteConfig.whatsappDisplay,
+        telephone: "+55 33 99919-6381",
+        email: siteConfig.email,
         address: {
           "@type": "PostalAddress",
-          addressLocality: siteConfig.city,
           addressCountry: "BR",
         },
+        areaServed: {
+          "@type": "Country",
+          name: "Brasil",
+        },
+        knowsAbout: [
+          "Terapia Cognitivo-Comportamental (TCC)",
+          "Prática Baseada em Evidências (PBE)",
+          "Psicoterapia para adolescentes e adultos",
+        ],
         sameAs: [siteConfig.instagramUrl],
       }
     : null;
@@ -31,7 +41,9 @@ export default function HomePage() {
       {structuredData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
         />
       )}
 
@@ -47,6 +59,7 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+      <ScrollReveal />
 
       <a
         href={getWhatsAppUrl()}

@@ -9,19 +9,25 @@ import {
 
 export function Hero() {
   const { hero } = siteConfig;
+  const heroAlt = `Retrato de ${siteConfig.name}, ${siteConfig.role} (${siteConfig.crp})`;
+
+  // Duas cópias da lista para o letreiro rolar sem emenda.
+  const marqueeThemes = [...siteConfig.themes, ...siteConfig.themes];
 
   return (
     <section id="inicio" className="hero section-anchor">
       <div className="hero__wash" aria-hidden="true" />
+      <div className="hero__grain" aria-hidden="true" />
+
       <div className="container hero__grid">
         <div className="hero__content">
-          <p className="eyebrow">
+          <p className="eyebrow eyebrow--light">
             Psicologia clínica <span className="eyebrow__dot">·</span> {siteConfig.crp}
           </p>
 
           <h1 className="hero__title">
-            {hero.titleBefore}{" "}
-            <em>{hero.titleEmphasis}</em> {hero.titleAfter}
+            {hero.titleBefore} <em>{hero.titleEmphasis}</em>{" "}
+            <span className="hero__title-after">{hero.titleAfter}</span>
           </h1>
 
           <p className="hero__description">{hero.description}</p>
@@ -31,12 +37,12 @@ export function Hero() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="button button--primary button--large"
+              className="button button--bronze button--large"
             >
               {hero.primaryCta}
-              <ArrowUpRightIcon className="icon" />
+              <ArrowUpRightIcon className="icon button__arrow" />
             </a>
-            <a href="#sobre" className="text-link">
+            <a href="#sobre" className="text-link text-link--light">
               {hero.secondaryCta}
               <ArrowRightIcon className="icon icon--sm" />
             </a>
@@ -62,15 +68,13 @@ export function Hero() {
           <div className="hero-arch-outline" aria-hidden="true" />
           <div className="hero-arch-frame">
             <Image
-              src={siteConfig.environmentImage}
-              alt="Interior iluminado e acolhedor, usado como imagem ilustrativa do ambiente de atendimento"
+              src={siteConfig.portraitImage}
+              alt={heroAlt}
               fill
               preload
               sizes="(max-width: 900px) 88vw, (max-width: 1280px) 44vw, 540px"
-              className="hero-arch-frame__image"
+              className="hero-arch-frame__image is-portrait"
             />
-            <div className="hero-arch-frame__gradient" aria-hidden="true" />
-            <p className="hero-arch-frame__caption">{hero.imageCaption}</p>
           </div>
 
           <div className="hero-seal" aria-hidden="true">
@@ -90,12 +94,15 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="container themes-strip" aria-label="Temas trabalhados em psicoterapia">
-        <ul>
-          {siteConfig.themes.map((theme) => (
-            <li key={theme}>
-              <span className="themes-strip__diamond" aria-hidden="true" />
+      <div className="themes-marquee" aria-label="Temas trabalhados em psicoterapia">
+        <ul className="themes-marquee__track">
+          {marqueeThemes.map((theme, index) => (
+            <li
+              key={`${theme}-${index}`}
+              aria-hidden={index >= siteConfig.themes.length ? true : undefined}
+            >
               {theme}
+              <span className="themes-marquee__diamond" aria-hidden="true" />
             </li>
           ))}
         </ul>

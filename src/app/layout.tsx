@@ -18,15 +18,29 @@ const sans = Manrope({
   display: "swap",
 });
 
+const seoTitle = `${siteConfig.name} | Psicólogo Clínico (CRP 04/88432) — TCC`;
+const seoDescription =
+  "Higor Trigo, psicólogo (CRP 04/88432), formado pela UNEC e PBE pelo NEPSI MG. Psicoterapia on-line com TCC para adolescentes e adultos em todo o Brasil.";
+
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | ${siteConfig.role}`,
-  description: siteConfig.hero.description,
+  title: seoTitle,
+  description: seoDescription,
+  keywords: [
+    "Higor Trigo",
+    "psicólogo",
+    "psicólogo online",
+    "terapia cognitivo-comportamental",
+    "TCC",
+    "psicoterapia para adolescentes",
+    "psicoterapia para adultos",
+    "CRP 04/88432",
+  ],
   robots: siteConfig.isPreview
     ? { index: false, follow: false }
     : { index: true, follow: true },
   openGraph: {
-    title: `${siteConfig.name} | ${siteConfig.role}`,
-    description: siteConfig.hero.description,
+    title: seoTitle,
+    description: seoDescription,
     locale: "pt_BR",
     type: "website",
   },

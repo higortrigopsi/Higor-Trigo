@@ -7,7 +7,7 @@ export function Faq() {
   return (
     <section id="duvidas" className="section faq section-anchor">
       <div className="container faq__grid">
-        <div className="faq__intro">
+        <div className="faq__intro" data-reveal>
           <p className="eyebrow">{faq.eyebrow}</p>
           <h2 className="section-title">{faq.title}</h2>
           <p className="faq__description">{faq.description}</p>
@@ -27,7 +27,7 @@ export function Faq() {
           </div>
         </div>
 
-        <div className="faq-list">
+        <div className="faq-list" data-reveal>
           {faq.items.map((item, index) => (
             <details
               key={item.question}

@@ -2,9 +2,10 @@ import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import {
   ArrowUpRightIcon,
   CheckIcon,
-  MapPinIcon,
+  ClockIcon,
   VideoIcon,
 } from "./Icons";
+import { revealDelay } from "./reveal";
 
 export function Approach() {
   const { approach } = siteConfig;
@@ -14,7 +15,7 @@ export function Approach() {
       <div className="container">
         <div className="approach__grid">
           <div className="approach__intro">
-            <div className="approach__intro-sticky">
+            <div className="approach__intro-sticky" data-reveal>
               <p className="eyebrow">{approach.eyebrow}</p>
               <h2 className="section-title">{approach.title}</h2>
               <p className="approach__description">{approach.description}</p>
@@ -31,8 +32,13 @@ export function Approach() {
           </div>
 
           <ol className="process-list">
-            {approach.steps.map((step) => (
-              <li key={step.number} className="process-step">
+            {approach.steps.map((step, index) => (
+              <li
+                key={step.number}
+                className="process-step"
+                data-reveal
+                style={revealDelay(index)}
+              >
                 <span className="process-step__number" aria-hidden="true">
                   {step.number}
                 </span>
@@ -47,15 +53,18 @@ export function Approach() {
         </div>
 
         <div className="modalities">
-          {approach.modalities.map((modality) => (
-            <article key={modality.type} className="modality-card">
+          {approach.modalities.map((modality, index) => (
+            <article
+              key={modality.type}
+              className="modality-card"
+              data-reveal
+              style={revealDelay(index)}
+            >
               <div className="modality-card__header">
                 <span className="modality-card__icon" aria-hidden="true">
-                  {modality.type === "online" ? <VideoIcon /> : <MapPinIcon />}
+                  {modality.type === "online" ? <VideoIcon /> : <ClockIcon />}
                 </span>
-                <span className="modality-card__tag">
-                  {modality.type === "online" ? "De onde estiver" : siteConfig.locationLabel}
-                </span>
+                <span className="modality-card__tag">{modality.tag}</span>
               </div>
               <h3>{modality.title}</h3>
               <p>{modality.description}</p>
