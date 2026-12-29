@@ -1,6 +1,6 @@
 # Landing Page — Higor Trigo Psicologia
 
-Landing page profissional em **Next.js 16 (App Router) + React 19 + TypeScript**, com estética editorial premium (Cormorant Garamond + Manrope via `next/font/google`, CSS global sem Tailwind).
+Landing page profissional em **Next.js 16 (App Router) + React 19 + TypeScript**, com estética editorial premium (fonte única, Manrope, via `next/font/google`, CSS global sem Tailwind).
 
 ## Rodar localmente
 
@@ -52,7 +52,7 @@ Centralizados em `src/data/site.ts`:
 ## Handoff — próximos passos sugeridos para quem continuar
 
 1. **Validar textos propostos com o titular:** o item "principais demandas" (`focus.areas` e `themes`) **não foi informado pelo Higor** — foram propostas redações éticas e neutras para adolescentes e adultos. Pedir validação/ajuste das 6 demandas, do hero e das perguntas do FAQ.
-2. **Direção visual:** "editorial ousado" em roxo. A regra de cor está no topo de `globals.css`: roxo é a base, lilás destaca sobre roxo, violeta destaca sobre claro e bronze fica reservado para ação (botões de contato) e para o selo HT.
+2. **Direção visual:** "editorial ousado" em roxo. A regra de cor está no topo de `globals.css`: roxo é a base, lilás destaca sobre roxo, violeta destaca sobre claro e bronze fica reservado para ação (botões de contato).
 3. **Domínio e deploy (Vercel recomendado):** quando houver domínio, configurar `metadataBase` em `src/app/layout.tsx` (e `url` no JSON-LD de `src/app/page.tsx`), além de Open Graph image (`opengraph-image` na convenção do Next 16).
 4. **Antes de publicar:** rodar `npm run typecheck` e `npm run build` e revisar no mobile (`< 640px` e `960px`).
 

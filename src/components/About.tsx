@@ -11,6 +11,9 @@ export function About() {
     { label: "Modalidade", value: siteConfig.attendanceMode },
     { label: "Público atendido", value: siteConfig.audience },
   ];
+  // Só a formação: registro e abordagem já estão na tabela ao lado do texto.
+  const { panel } = about;
+  const education = panel.items.slice(0, 2);
 
   return (
     <section id="sobre" className="section about section-anchor">
@@ -24,12 +27,6 @@ export function About() {
               sizes="(max-width: 520px) 86vw, 440px"
               className="portrait-frame__image"
             />
-          </div>
-          <div className="about__visual-note">
-            <ShieldIcon className="icon" />
-            <span>
-              Atendimento pautado pelo Código de Ética Profissional do Psicólogo.
-            </span>
           </div>
         </div>
 
@@ -58,6 +55,23 @@ export function About() {
               {siteConfig.crp} · {about.signatureNote}
             </p>
           </div>
+        </div>
+
+        <div className="about__panel" data-reveal style={revealDelay(1)}>
+          <p className="about__panel-label">{panel.label}</p>
+          <h3>{panel.title}</h3>
+          <dl>
+            {education.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="about__panel-note">
+            <ShieldIcon className="icon" />
+            <span>{panel.footnote}</span>
+          </p>
         </div>
       </div>
     </section>
