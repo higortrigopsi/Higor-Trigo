@@ -47,6 +47,8 @@ export const siteConfig = {
   attendanceMode: "Online",
   audience: "Adolescentes e adultos",
 
+  // Topo: foto de formatura. Sobre: selfie com o cachorro.
+  heroImage: "/images/higor-topo.jpg",
   portraitImage: "/images/higor-retrato.jpg",
 
   hero: {

@@ -36,7 +36,8 @@ Centralizados em `src/data/site.ts`:
 ## Fotos e direito de imagem
 
 - Os 5 arquivos `.jpeg` originais enviados pelo titular estão na **raiz do repositório**, intactos (commit `9c25db9`).
-- **`public/images/higor-retrato.jpg`** é o retrato usado no hero e na seção Sobre: recorte vertical 4:5 (1064×1330) derivado de `5F35000D-2168-4B80-82AB-EBA7FF768EC7_1_105_c.jpeg` (único close individual).
+- **`public/images/higor-topo.jpg`** é o retrato de formatura usado no hero (`heroImage`), derivado de `0500 (1040).jpg`. O enquadramento é só CSS (`.hero-arch__image`).
+- **`public/images/higor-retrato.jpg`** é o retrato usado na seção Sobre: recorte vertical 4:5 (1064×1330) derivado de `5F35000D-2168-4B80-82AB-EBA7FF768EC7_1_105_c.jpeg` (único close individual).
 - As fotos de grupo (`0AA4...`, `B3DA...`, `C254...`) e a cena de interiores (`7995...`) **não são exibidas na página** para proteger a imagem e privacidade de terceiros (LGPD). A foto ilustrativa antiga (`public/images/ambiente.jpg`) foi removida.
 - Se no futuro entrar outro retrato individual aprovado, salve em `public/images/` e ajuste `portraitImage` em `src/data/site.ts`.
 
@@ -51,7 +52,7 @@ Centralizados em `src/data/site.ts`:
 ## Handoff — próximos passos sugeridos para quem continuar
 
 1. **Validar textos propostos com o titular:** o item "principais demandas" (`focus.areas` e `themes`) **não foi informado pelo Higor** — foram propostas redações éticas e neutras para adolescentes e adultos. Pedir validação/ajuste das 6 demandas, do hero e das perguntas do FAQ.
-2. **Conferir direção visual em andamento:** `globals.css` recebeu uma nova direção ("editorial ousado", paleta ameixa/lilás/bronze com tokens `--plum`, `--plum-deep`, `--lilac`, `ScrollReveal.tsx` com `data-reveal`, letreiro `.themes-marquee`). `data-reveal` também aparece nos componentes de conteúdo. Revisar contraste, consistência das seções claras restantes e se o retrato deve se repetir no hero e no Sobre (há dados prontos em `about.panel` em `site.ts` caso se prefira um painel tipográfico de credenciais no lugar da segunda foto).
+2. **Direção visual:** "editorial ousado" em roxo. A regra de cor está no topo de `globals.css`: roxo é a base, lilás destaca sobre roxo, violeta destaca sobre claro e bronze fica reservado para ação (botões de contato) e para o selo HT.
 3. **Domínio e deploy (Vercel recomendado):** quando houver domínio, configurar `metadataBase` em `src/app/layout.tsx` (e `url` no JSON-LD de `src/app/page.tsx`), além de Open Graph image (`opengraph-image` na convenção do Next 16).
 4. **Antes de publicar:** rodar `npm run typecheck` e `npm run build` e revisar no mobile (`< 640px` e `960px`).
 
@@ -72,6 +73,7 @@ src/
 │   ├── Faq.tsx          # Perguntas frequentes (<details>)
 │   ├── FinalCta.tsx     # Convite final ao contato
 │   ├── SiteFooter.tsx   # Rodapé, contatos (WhatsApp, Instagram, e-mail) e aviso ético
+│   ├── FloatingWhatsApp.tsx # Atalho fixo; some quando já há um botão de contato na tela
 │   ├── ScrollReveal.tsx # Revelação ao rolar via IntersectionObserver (respeita reduced-motion)
 │   ├── reveal.ts        # Helper revealDelay para animações escalonadas
 │   └── Icons.tsx        # Ícones SVG locais

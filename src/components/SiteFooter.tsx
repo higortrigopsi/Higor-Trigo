@@ -14,7 +14,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <a href="#inicio" className="brand brand--footer">
+            <a href="#inicio" className="brand">
               <span className="brand__monogram" aria-hidden="true">
                 {siteConfig.monogram}
               </span>
@@ -51,7 +51,7 @@ export function SiteFooter() {
 
           <div className="site-footer__column">
             <h2>Contato</h2>
-            <ul className="site-footer__contacts">
+            <ul>
               <li>
                 <a
                   href={getWhatsAppUrl()}

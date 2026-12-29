@@ -16,13 +16,10 @@ export function Hero() {
 
   return (
     <section id="inicio" className="hero section-anchor">
-      <div className="hero__wash" aria-hidden="true" />
-      <div className="hero__grain" aria-hidden="true" />
-
       <div className="container hero__grid">
         <div className="hero__content">
           <p className="eyebrow eyebrow--light">
-            Psicologia clínica <span className="eyebrow__dot">·</span> {siteConfig.crp}
+            Psicologia clínica · {siteConfig.crp}
           </p>
 
           <h1 className="hero__title">
@@ -44,7 +41,7 @@ export function Hero() {
             </a>
             <a href="#sobre" className="text-link text-link--light">
               {hero.secondaryCta}
-              <ArrowRightIcon className="icon icon--sm" />
+              <ArrowRightIcon className="icon icon--sm text-link__arrow" />
             </a>
           </div>
 
@@ -65,16 +62,18 @@ export function Hero() {
         </div>
 
         <div className="hero__visual" aria-label="Composição visual editorial">
-          <div className="hero-arch-outline" aria-hidden="true" />
-          <div className="hero-arch-frame">
-            <Image
-              src={siteConfig.portraitImage}
-              alt={heroAlt}
-              fill
-              preload
-              sizes="(max-width: 900px) 88vw, (max-width: 1280px) 44vw, 540px"
-              className="hero-arch-frame__image is-portrait"
-            />
+          <div className="hero-arch">
+            <div className="hero-arch__outline" aria-hidden="true" />
+            <div className="hero-arch__frame">
+              <Image
+                src={siteConfig.heroImage}
+                alt={heroAlt}
+                fill
+                preload
+                sizes="(max-width: 520px) 100vw, 490px"
+                className="hero-arch__image"
+              />
+            </div>
           </div>
 
           <div className="hero-seal" aria-hidden="true">
@@ -86,10 +85,7 @@ export function Hero() {
             <LeafSprig className="hero-quote-card__sprig" />
             <span className="hero-quote-card__eyebrow">Um convite à escuta</span>
             <blockquote>“Nem tudo precisa ser carregado em silêncio.”</blockquote>
-            <figcaption>
-              <span className="hero-quote-card__line" aria-hidden="true" />
-              {siteConfig.approachLabel}
-            </figcaption>
+            <figcaption>{siteConfig.approachLabel}</figcaption>
           </figure>
         </div>
       </div>

@@ -31,7 +31,7 @@ export function FinalCta() {
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button--ghost-light"
+                className="button button--ghost-light button--large"
               >
                 <InstagramIcon className="icon" />
                 {siteConfig.instagramHandle}

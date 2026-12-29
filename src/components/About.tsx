@@ -21,7 +21,7 @@ export function About() {
               src={siteConfig.portraitImage}
               alt={`Retrato de ${siteConfig.name}, ${siteConfig.role}`}
               fill
-              sizes="(max-width: 900px) 86vw, 420px"
+              sizes="(max-width: 520px) 86vw, 440px"
               className="portrait-frame__image"
             />
           </div>

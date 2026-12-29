@@ -62,7 +62,7 @@ export function Approach() {
             >
               <div className="modality-card__header">
                 <span className="modality-card__icon" aria-hidden="true">
-                  {modality.type === "online" ? <VideoIcon /> : <ClockIcon />}
+                  {modality.type === "online" ? <VideoIcon className="icon" /> : <ClockIcon className="icon" />}
                 </span>
                 <span className="modality-card__tag">{modality.tag}</span>
               </div>

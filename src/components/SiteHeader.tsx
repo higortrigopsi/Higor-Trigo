@@ -80,10 +80,10 @@ export function SiteHeader() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="button button--header desktop-cta"
+            className="button button--bronze button--small desktop-cta"
           >
             Agendar conversa
-            <ArrowUpRightIcon className="icon icon--sm" />
+            <ArrowUpRightIcon className="icon icon--sm button__arrow" />
           </a>
 
           <button
@@ -95,7 +95,7 @@ export function SiteHeader() {
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             onClick={() => setIsOpen((current) => !current)}
           >
-            {isOpen ? <CloseIcon /> : <MenuIcon />}
+            {isOpen ? <CloseIcon className="icon" /> : <MenuIcon className="icon" />}
           </button>
         </div>
 
@@ -124,7 +124,7 @@ export function SiteHeader() {
               tabIndex={isOpen ? 0 : -1}
             >
               Agendar conversa
-              <ArrowUpRightIcon className="icon" />
+              <ArrowUpRightIcon className="icon button__arrow" />
             </a>
             <p className="mobile-menu__meta">
               {siteConfig.crp} · {siteConfig.attendanceMode}
