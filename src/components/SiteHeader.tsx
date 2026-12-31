@@ -60,7 +60,7 @@ export function SiteHeader() {
         <div className="container site-header__inner">
           <a href="#inicio" className="brand" onClick={closeMenu}>
             <span className="brand__monogram" aria-hidden="true">
-              {siteConfig.monogram}
+              <span className="brand__psi" />
             </span>
             <span className="brand__text">
               <strong>{siteConfig.name}</strong>

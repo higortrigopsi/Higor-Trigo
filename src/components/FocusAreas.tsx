@@ -25,10 +25,6 @@ export function FocusAreas() {
               data-reveal
               style={revealDelay(index % 3)}
             >
-              <span className="focus-card__number" aria-hidden="true">
-                {area.number}
-              </span>
-              <span className="focus-card__mark" aria-hidden="true" />
               <h3>{area.title}</h3>
               <p>{area.description}</p>
             </article>

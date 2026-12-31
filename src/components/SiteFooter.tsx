@@ -16,7 +16,7 @@ export function SiteFooter() {
           <div className="site-footer__brand">
             <a href="#inicio" className="brand">
               <span className="brand__monogram" aria-hidden="true">
-                {siteConfig.monogram}
+                <span className="brand__psi" />
               </span>
               <span className="brand__text">
                 <strong>{siteConfig.name}</strong>

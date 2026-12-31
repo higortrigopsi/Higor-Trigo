@@ -29,7 +29,6 @@ export const siteConfig = {
   isPreview: false,
 
   name: "Higor Trigo",
-  monogram: "HT",
   role: "Psicólogo clínico",
   crp: "CRP 04/88432",
   therapyApproach: "Terapia Cognitivo-Comportamental (TCC)",
@@ -47,8 +46,7 @@ export const siteConfig = {
   attendanceMode: "Online",
   audience: "Adolescentes e adultos",
 
-  // Topo: foto de formatura. Sobre: selfie com o cachorro.
-  heroImage: "/images/higor-topo.jpg",
+  // Sobre: selfie com o cachorro. (A colagem do topo fica em public/images/colagem.)
   portraitImage: "/images/higor-retrato.jpg",
 
   hero: {

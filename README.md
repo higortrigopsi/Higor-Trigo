@@ -36,7 +36,8 @@ Centralizados em `src/data/site.ts`:
 ## Fotos e direito de imagem
 
 - Os 5 arquivos `.jpeg` originais enviados pelo titular estão na **raiz do repositório**, intactos (commit `9c25db9`).
-- **`public/images/higor-topo.jpg`** é o retrato de formatura usado no hero (`heroImage`), derivado de `0500 (1040).jpg`. O enquadramento é só CSS (`.hero-arch__image`).
+- **`public/images/colagem/`** guarda a colagem do topo em camadas (papéis, foto de formatura, livros, selfie, selo Ψ, etiqueta e sombra). As peças foram recortadas de uma única arte de 729 × 950 px; as posições ficam em `src/components/Hero.tsx` e a entrada animada em `.hero-collage` no CSS.
+- **`public/images/higor-topo.jpg`** é o retrato de formatura (derivado de `0500 (1040).jpg`) que servia de foto do topo; hoje não aparece na página.
 - **`public/images/higor-retrato.jpg`** é o retrato usado na seção Sobre: recorte vertical 4:5 (1064×1330) derivado de `5F35000D-2168-4B80-82AB-EBA7FF768EC7_1_105_c.jpeg` (único close individual).
 - As fotos de grupo (`0AA4...`, `B3DA...`, `C254...`) e a cena de interiores (`7995...`) **não são exibidas na página** para proteger a imagem e privacidade de terceiros (LGPD). A foto ilustrativa antiga (`public/images/ambiente.jpg`) foi removida.
 - Se no futuro entrar outro retrato individual aprovado, salve em `public/images/` e ajuste `portraitImage` em `src/data/site.ts`.

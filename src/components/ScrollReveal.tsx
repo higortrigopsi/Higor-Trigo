@@ -7,6 +7,10 @@ import { useEffect } from "react";
  * entra na tela. O CSS só esconde esses elementos depois que este componente
  * marca o <html> com `data-reveal-ready`, então sem JavaScript (ou com
  * "reduzir movimento" ativo) o conteúdo continua visível normalmente.
+ *
+ * `data-reveal="late"` espera o elemento subir mais na tela (topo acima de 65%
+ * da altura) antes de animar. É usado na colagem do topo, para a montagem não
+ * acontecer no celular com só uma pontinha dela à vista.
  */
 export function ScrollReveal() {
   useEffect(() => {
@@ -17,25 +21,32 @@ export function ScrollReveal() {
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
+    const reveal: IntersectionObserverCallback = (entries, source) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          source.unobserve(entry.target);
         }
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
-    );
+      }
+    };
+
+    const observer = new IntersectionObserver(reveal, {
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0.12,
+    });
+    const lateObserver = new IntersectionObserver(reveal, {
+      rootMargin: "0px 0px -35% 0px",
+    });
 
     // Elementos que já estão na tela aparecem sem esperar a animação.
     const viewportBottom = window.innerHeight;
     for (const element of elements) {
-      if (element.getBoundingClientRect().top < viewportBottom * 0.9) {
+      const isLate = element.dataset.reveal === "late";
+      const limit = viewportBottom * (isLate ? 0.65 : 0.9);
+      if (element.getBoundingClientRect().top < limit) {
         element.classList.add("is-revealed");
       } else {
-        observer.observe(element);
+        (isLate ? lateObserver : observer).observe(element);
       }
     }
 
@@ -43,6 +54,7 @@ export function ScrollReveal() {
 
     return () => {
       observer.disconnect();
+      lateObserver.disconnect();
       delete root.dataset.revealReady;
     };
   }, []);
